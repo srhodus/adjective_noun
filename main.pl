@@ -1,3 +1,4 @@
+#!/usr/bin/env -S perl -w
 use strict;
 use warnings;
 
@@ -19,7 +20,8 @@ sub read_file {
 my @adj_list = read_file "adjectives.txt";
 my @noun_list = read_file "nouns.txt";
 
-my $adj = splice @adj_list, rand @adj_list, 1;
-my $noun = splice @noun_list, rand @noun_list, 1;
-
-print "$adj $noun\n";
+for my $i (0 .. 19) {
+    my $adj = splice @adj_list, rand @adj_list, 1;
+    my $noun = splice @noun_list, rand @noun_list, 1;
+    print "$adj $noun\n";
+}
